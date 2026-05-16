@@ -1,0 +1,22 @@
+import { createServerClient } from '@/lib/supabase/client'
+import { NextResponse } from 'next/server'
+
+export async function GET() {
+  const supabase = createServerClient()
+
+  const { count, error } = await supabase
+    .from('cameras')
+    .select('*', { count: 'exact', head: true })
+    .eq('is_active', true)
+
+  const online = count || 0
+
+  return NextResponse.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    cameras: {
+      total: online,
+      online,
+    },
+  })
+}
