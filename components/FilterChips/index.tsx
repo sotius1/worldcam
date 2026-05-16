@@ -1,5 +1,6 @@
 'use client'
 import type { Camera } from '@/lib/types/camera'
+import { useStore } from '@/lib/store'
 
 const CATEGORY_COLORS: Record<string, string> = {
   cityscape: '#3b82f6',
@@ -26,15 +27,19 @@ export default function FilterChips() {
   }
 
   return (
-    <div className="absolute top-4 right-4 z-20">
-      <div className="glass rounded-full px-3 py-2.5 flex gap-2 overflow-x-auto max-w-[calc(100vw-2rem)] shadow-xl ring-1 ring-white/5">
+    <div className="absolute top-6 right-6 z-30">
+      <div className="glass rounded-2xl px-4 py-3 flex gap-2.5 overflow-x-auto max-w-[calc(100vw-5rem)] shadow-2xl ring-2 ring-white/10">
         <button
           onClick={() => setFilters({ categories: [] })}
-          className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+          className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
             filters.categories.length === 0
-              ? 'bg-accent text-white'
-              : 'bg-transparent border border-border text-text-secondary hover:border-accent'
+              ? 'ring-2 ring-white/30'
+              : 'hover:ring-2 hover:ring-white/20'
           }`}
+          style={{
+            color: 'var(--text-primary)',
+            backgroundColor: filters.categories.length === 0 ? 'var(--accent)' : 'var(--surface)'
+          }}
         >
           All
         </button>
@@ -42,16 +47,17 @@ export default function FilterChips() {
           <button
             key={cat}
             onClick={() => toggleCategory(cat)}
-            className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors capitalize ${
+            className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all capitalize ${
               filters.categories.includes(cat)
-                ? 'text-white'
-                : 'bg-transparent border border-border text-text-secondary hover:border-accent'
+                ? 'ring-2 ring-white/40 shadow-lg'
+                : 'hover:ring-2 hover:ring-white/20'
             }`}
-            style={
-              filters.categories.includes(cat)
-                ? { backgroundColor: CATEGORY_COLORS[cat] }
-                : undefined
-            }
+            style={{
+              color: filters.categories.includes(cat) ? '#ffffff' : 'var(--text-secondary)',
+              backgroundColor: filters.categories.includes(cat)
+                ? CATEGORY_COLORS[cat]
+                : 'var(--surface)'
+            }}
           >
             {cat}
           </button>
@@ -60,5 +66,3 @@ export default function FilterChips() {
     </div>
   )
 }
-
-import { useStore } from '@/lib/store'
