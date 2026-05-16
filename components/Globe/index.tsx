@@ -26,6 +26,17 @@ export default function Globe() {
   const globeRef = useRef<any>(null)
 
   useEffect(() => {
+    // Use mock data if Supabase is not configured
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    if (!supabaseUrl || supabaseUrl.includes('your-project')) {
+      console.log('Using mock camera data (Supabase not configured)')
+      import('@/lib/mock/cameras').then((mod) => {
+        setCameras(mod.MOCK_CAMERAS)
+        setLoading(false)
+      })
+      return
+    }
+
     fetch('/api/cameras?limit=1000')
       .then((r) => r.json())
       .then((data) => {

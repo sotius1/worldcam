@@ -10,6 +10,18 @@ export async function GET(request: Request) {
     return NextResponse.json({ cameras: [] })
   }
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  if (!supabaseUrl || supabaseUrl.includes('your-project')) {
+    const { MOCK_CAMERAS } = await import('@/lib/mock/cameras')
+    const results = MOCK_CAMERAS.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q.toLowerCase()) ||
+        c.city.toLowerCase().includes(q.toLowerCase()) ||
+        c.country.toLowerCase().includes(q.toLowerCase())
+    )
+    return NextResponse.json({ cameras: results.slice(0, limit) })
+  }
+
   const supabase = createServerClient()
 
   const { data, error } = await supabase

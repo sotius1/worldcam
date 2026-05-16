@@ -7,6 +7,21 @@ export async function GET(request: Request) {
   const limit = parseInt(searchParams.get('limit') || '50')
   const category = searchParams.get('category')
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  if (!supabaseUrl || supabaseUrl.includes('your-project')) {
+    // Return mock data if Supabase not configured
+    const { MOCK_CAMERAS } = await import('@/lib/mock/cameras')
+    let cameras = MOCK_CAMERAS
+    if (category) cameras = cameras.filter((c) => c.category === category)
+    const start = (page - 1) * limit
+    return NextResponse.json({
+      cameras: cameras.slice(start, start + limit),
+      total: cameras.length,
+      page,
+      limit,
+    })
+  }
+
   const supabase = createServerClient()
   let query = supabase
     .from('cameras')

@@ -7,6 +7,17 @@ export async function GET(request: Request) {
   const lng = parseFloat(searchParams.get('lng') || '0')
   const radiusKm = parseFloat(searchParams.get('radius') || '100')
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  if (!supabaseUrl || supabaseUrl.includes('your-project')) {
+    const { MOCK_CAMERAS } = await import('@/lib/mock/cameras')
+    // Simple distance filter for mock data
+    const nearby = MOCK_CAMERAS.filter((cam) => {
+      const dist = Math.sqrt(Math.pow(cam.lat - lat, 2) + Math.pow(cam.lng - lng, 2))
+      return dist < radiusKm / 100 // Rough approximation
+    })
+    return NextResponse.json({ cameras: nearby })
+  }
+
   const supabase = createServerClient()
 
   // Haversine formula in SQL
