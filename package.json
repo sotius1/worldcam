@@ -32,6 +32,7 @@
     "eslint": "latest",
     "eslint-config-next": "latest",
     "postcss": "latest",
+    "supabase": "^2.98.2",
     "tailwindcss": "latest",
     "tsx": "latest",
     "typescript": "latest"

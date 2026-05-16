@@ -8,7 +8,6 @@ import { useStore } from '@/lib/store'
 import type { Camera } from '@/lib/types/camera'
 
 const CATEGORY_COLORS: Record<string, string> = {
-  cityscape: '#3b82f6',
   beach: '#10b981',
   traffic: '#f59e0b',
   nature: '#22c55e',
@@ -75,7 +74,7 @@ export default function Globe() {
   }
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="globe-container relative w-full h-screen overflow-hidden">
       <ReactGlobe
         ref={globeRef}
         globeImageUrl="/textures/earth-day.jpg"
