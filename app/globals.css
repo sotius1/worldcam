@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0a0a0f;
-  --surface: #12121a;
-  --surface-hover: #1a1a25;
-  --border: #2a2a3a;
-  --border-accent: #3a3a5a;
-  --text-primary: #f0f0f5;
-  --text-secondary: #a0a0b0;
-  --text-tertiary: #606070;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --bg: #050508;
+  --surface: #0c0c12;
+  --surface-hover: #141420;
+  --border: #1e1e2e;
+  --border-accent: #2a2a40;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
-  --glow: rgba(59, 130, 246, 0.15);
+  --glow: rgba(14, 165, 233, 0.2);
 }
 
 * {
@@ -56,6 +56,7 @@ body {
 .globe-container canvas {
   outline: none;
   z-index: 0 !important;
+  pointer-events: auto;
 }
 
 .globe-container {
@@ -64,12 +65,19 @@ body {
   z-index: 0;
 }
 
+.globe-container > *:not(canvas) {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
 /* Glassmorphism utility */
 .glass {
-  background: rgba(18, 18, 26, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(12, 12, 18, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Animations */

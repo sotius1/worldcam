@@ -27,7 +27,7 @@ export default function FilterChips() {
 
   return (
     <div className="absolute top-4 right-4 z-20">
-      <div className="glass rounded-full px-2 py-2 flex gap-2 overflow-x-auto max-w-[calc(100vw-2rem)]">
+      <div className="glass rounded-full px-3 py-2.5 flex gap-2 overflow-x-auto max-w-[calc(100vw-2rem)] shadow-xl ring-1 ring-white/5">
         <button
           onClick={() => setFilters({ categories: [] })}
           className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${

@@ -45,7 +45,7 @@ export default function SearchBar({ cameras }: SearchBarProps) {
   return (
     <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4">
       <div className="relative">
-        <div className="glass rounded-full px-4 py-3 flex items-center gap-3 shadow-lg">
+        <div className="glass rounded-full px-4 py-3.5 flex items-center gap-3 shadow-2xl ring-1 ring-white/5">
           <svg
             className="w-5 h-5 text-text-tertiary flex-shrink-0"
             fill="none"

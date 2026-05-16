@@ -27,7 +27,7 @@ export default function CameraPanel({ camera, onClose }: CameraPanelProps) {
       />
 
       {/* Panel */}
-      <div className="fixed top-0 right-0 bottom-0 w-full sm:w-[380px] z-50 glass animate-slide-in-right flex flex-col overflow-hidden">
+      <div className="fixed top-0 right-0 bottom-0 w-full sm:w-[420px] z-50 glass animate-slide-in-right flex flex-col overflow-hidden shadow-2xl ring-1 ring-white/10">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <div className="flex-1 min-w-0">
